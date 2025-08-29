@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Quiz App - Responsive Design</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #f0f8ff, #dfe9f3);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      background: #007bff;
+      padding: 1rem 2rem;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav a:hover {
+      color: #ffe066;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+      animation: fadeInLeft 1.2s ease;
+    }
+    .hero-title {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .hero-subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      animation: fadeInRight 1.2s ease;
+    }
+    .quiz-illustration {
+      position: relative;
+      width: 200px;
+      height: 200px;
+    }
+    .floating-icon {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 4s infinite ease-in-out;
+    }
+    .icon-1 { top: 20%; left: -40px; color: #ffe066; }
+    .icon-2 { bottom: 10%; right: -40px; color: #ffd700; animation-delay: 1s; }
+    .icon-3 { top: 50%; right: -60px; color: #fff; animation-delay: 2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+    .btn-primary {
+      background: #ffe066;
+      color: #333;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .btn-secondary {
+      background: #ddd;
+      color: #333;
+    }
+
+    /* QUIZ SECTION */
+    .quiz-section {
+      padding: 4rem 2rem;
+      background: #f9fbfd;
+    }
+    .quiz-container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    .quiz-progress {
+      margin-bottom: 1.5rem;
+    }
+    .progress-bar {
+      background: #eee;
+      height: 10px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #007bff, #00c6ff);
+      transition: width 0.4s ease;
+    }
+    .question {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #222;
+    }
+    .options .option {
+      padding: 12px 18px;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #fdfdfd;
+    }
+    .options .option:hover {
+      background: #eef7ff;
+      border-color: #3399ff;
+    }
+    .options .option.correct {
+      background: #d4edda;
+      border-color: #28a745;
+      color: #155724;
+    }
+    .options .option.incorrect {
+      background: #f8d7da;
+      border-color: #dc3545;
+      color: #721c24;
+    }
+    #timer {
+      font-weight: bold;
+      color: #007bff;
+      margin: 12px 0;
+    }
+    #explanation {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      background: #f0f4ff;
+      border-radius: 6px;
+      font-style: italic;
+      border: 1px solid #cce0ff;
+    }
+
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+    }
+
+    /* RESULTS */
+    .quiz-results {
+      text-align: center;
+      padding: 2rem;
+      animation: fadeIn 0.8s ease;
+      display: none;
+    }
+    #quizResults {
+      display: none;
+    }
+    .results-icon {
+      font-size: 4rem;
+      color: #28a745;
+      margin-bottom: 1rem;
+    }
+    .score-bar {
+      width: 100%;
+      background: #eee;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+    .score-fill {
+      height: 12px;
+      width: 0;
+      background: linear-gradient(90deg, #28a745, #85e085);
+      transition: width 0.6s ease;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #007bff;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <div class="nav-brand">
+        <i class="fas fa-brain"></i>
+        <span>QuizMaster</span>
+      </div>
+      <nav class="nav">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#quiz" class="nav-link">Quiz</a>
+        <a href="#results" class="nav-link">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">Test Your Knowledge</h1>
+        <p class="hero-subtitle">
+          Challenge yourself with our interactive quiz featuring web development questions
+        </p>
+        <button class="btn btn-primary" id="startQuizBtn">🚀 Start Quiz</button>
+      </div>
+      <div class="hero-image">
+        <div class="quiz-illustration">
+          <div class="floating-icon icon-1"><i class="fas fa-question"></i></div>
+          <div class="floating-icon icon-2"><i class="fas fa-lightbulb"></i></div>
+          <div class="floating-icon icon-3"><i class="fas fa-trophy"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="quiz-section" id="quiz">
+    <div class="container">
+      <div class="quiz-container">
+        <div class="quiz-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-text" id="progressText">Question 1 of 10</span>
+        </div>
+
+        <div class="quiz-content" id="quizContent">
+          <div class="question-card">
+            <h2 class="question" id="question">Loading question...</h2>
+            <div class="options" id="options"></div>
+            <div id="timer">Time left: 20s</div>
+            <div id="explanation"></div>
+          </div>
+        </div>
+
+        <div class="quiz-controls">
+          <button class="btn btn-secondary" id="prevBtn" disabled>
+            <i class="fas fa-arrow-left"></i> Previous
+          </button>
+          <button class="btn btn-primary" id="nextBtn" disabled>
+            Next <i class="fas fa-arrow-right"></i>
+        <div class="quiz-results" id="quizResults">
+        </div>
+        <div class="quiz-results" id="quizResults">
+        <div class="quiz-results" id="quizResults">
+          <div class="results-card">
+            <div class="results-icon"><i class="fas fa-trophy"></i></div>
+            <h2>Quiz Completed!</h2>
+            <p class="score-text" id="scoreText">Your Score: 0/10</p>
+            <div class="score-bar"><div class="score-fill" id="scoreFill"></div></div>
+            <div class="performance-message" id="performanceMessage"></div>
+            <button class="btn btn-primary" id="restartBtn">
+              <i class="fas fa-redo"></i> Restart Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 QuizMaster. Built with ❤️ using HTML, CSS & JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

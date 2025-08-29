@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Data Dashboard - Real-time Data Integration</title>
+    <link rel="stylesheet" href="api.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-chart-line"></i>
+                <span>DataDash</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#apis" class="nav-link">APIs</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Real-time Data Dashboard</h1>
+                <p class="hero-subtitle">Experience live data integration from multiple APIs with dynamic updates and beautiful visualizations</p>
+                <button class="btn btn-primary" id="viewDashboardBtn">View Dashboard</button>
+            </div>
+            <div class="hero-visual">
+                <div class="data-visualization">
+                    <div class="data-card card-weather">
+                        <i class="fas fa-cloud-sun"></i>
+                        <span>Weather</span>
+                    </div>
+                    <div class="data-card card-quotes">
+                        <i class="fas fa-quote-left"></i>
+                        <span>Quotes</span>
+                    </div>
+                    <div class="data-card card-news">
+                        <i class="fas fa-newspaper"></i>
+                        <span>News</span>
+                    </div>
+                    <div class="data-card card-crypto">
+                        <i class="fas fa-coins"></i>
+                        <span>Crypto</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">Live Data Dashboard</h2>
+            <p class="section-subtitle">Real-time information from various APIs updated automatically</p>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card weather-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-cloud-sun"></i> Current Weather</h3>
+                        <button class="refresh-btn" id="refreshWeather" title="Refresh Weather Data">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-content" id="weatherContent">
+                        <div class="weather-search">
+  <input type="text" id="weatherLocationInput" placeholder="Enter city name..." />
+  <button id="weatherSearchBtn" class="btn btn-primary">Search</button>
+</div>
+
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <span>Loading weather data...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card quote-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-quote-left"></i> Daily Inspiration</h3>
+                        <button class="refresh-btn" id="refreshQuote" title="Get New Quote">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-content" id="quoteContent">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <span>Loading inspirational quote...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card crypto-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-coins"></i> Cryptocurrency Prices</h3>
+                        <button class="refresh-btn" id="refreshCrypto" title="Refresh Crypto Data">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-content" id="cryptoContent">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <span>Loading crypto prices...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card joke-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-laugh"></i> Programming Humor</h3>
+                        <button class="refresh-btn" id="refreshJoke" title="Get New Joke">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-content" id="jokeContent">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <span>Loading programming joke...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card facts-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-lightbulb"></i> Random Facts</h3>
+                        <button class="refresh-btn" id="refreshFact" title="Get New Fact">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-content" id="factContent">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <span>Loading interesting fact...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card activity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-running"></i> Activity Suggestion</h3>
+                        <button class="refresh-btn" id="refreshActivity" title="Get New Activity">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-content" id="activityContent">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <span>Loading activity suggestion...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-controls">
+                <button class="btn btn-secondary" id="autoRefreshBtn">
+                    <i class="fas fa-play"></i> Auto Refresh
+                </button>
+                <button class="btn btn-outline" id="refreshAllBtn">
+                    <i class="fas fa-sync-alt"></i> Refresh All
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="apis-section" id="apis">
+        <div class="container">
+            <h2 class="section-title">Featured APIs</h2>
+            <p class="section-subtitle">Learn about the APIs powering this dashboard</p>
+            
+            <div class="apis-grid">
+                <div class="api-info-card">
+                    <div class="api-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3>OpenWeatherMap API</h3>
+                    <p>Real-time weather data including temperature, humidity, and conditions for any location worldwide.</p>
+                    <div class="api-status">
+                        <span class="status-indicator active"></span>
+                        <span>Active</span>
+                    </div>
+                </div>
+                
+                <div class="api-info-card">
+                    <div class="api-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <h3>Quotable API</h3>
+                    <p>Inspirational quotes from famous authors and personalities to motivate and inspire.</p>
+                    <div class="api-status">
+                        <span class="status-indicator active"></span>
+                        <span>Active</span>
+                    </div>
+                </div>
+                
+                <div class="api-info-card">
+                    <div class="api-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>CoinGecko API</h3>
+                    <p>Live cryptocurrency prices and market data for popular digital currencies.</p>
+                    <div class="api-status">
+                        <span class="status-indicator active"></span>
+                        <span>Active</span>
+                    </div>
+                </div>
+                
+                <div class="api-info-card">
+                    <div class="api-icon">
+                        <i class="fas fa-laugh"></i>
+                    </div>
+                    <h3>JokesAPI</h3>
+                    <p>Programming jokes and humor to brighten your day while learning to code.</p>
+                    <div class="api-status">
+                        <span class="status-indicator active"></span>
+                        <span>Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 DataDash. Built with HTML, CSS & JavaScript using real APIs.</p>
+        </div>
+    </footer>
+
+    <script src="api.js"></script>
+</body>
+</html>
+ also update these app with all features in weather add for location search

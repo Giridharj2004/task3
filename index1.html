@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interactive Image Carousel Gallery</title>
+  <link rel="stylesheet" href="carousel.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="nav-brand">
+        <i class="fas fa-images"></i>
+        <span>PhotoGallery</span>
+      </div>
+      <nav class="nav">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#features" class="nav-link">Features</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <h1>Beautiful Image Gallery</h1>
+        <p>Experience stunning photography with our interactive carousel featuring smooth transitions and intuitive controls.</p>
+        <button class="btn btn-primary" id="exploreBtn">Explore Gallery</button>
+      </div>
+      <div class="hero-visual">
+        <div class="preview-cards">
+          <div class="preview-card card-1"></div>
+          <div class="preview-card card-2"></div>
+          <div class="preview-card card-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Interactive Image Carousel</h2>
+      <p class="section-subtitle">Navigate through our curated collection of beautiful images</p>
+      
+      <div class="carousel-container">
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack"></div>
+
+          <!-- Controls -->
+          <button class="carousel-btn prev" id="prevBtn" title="Previous Image"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next" id="nextBtn" title="Next Image"><i class="fas fa-chevron-right"></i></button>
+          
+          <!-- Counter -->
+          <div class="image-counter"><span id="currentImage">1</span> / <span id="totalImages">0</span></div>
+        </div>
+
+        <!-- Thumbnails -->
+        <div class="thumbnail-nav" id="thumbnailNav"></div>
+
+        <!-- Extra Controls -->
+        <div class="carousel-controls">
+          <button class="btn btn-secondary" id="autoplayBtn"><i class="fas fa-play"></i> Auto Play</button>
+          <button class="btn btn-outline" id="fullscreenBtn"><i class="fas fa-expand"></i> Fullscreen</button>
+          <button class="btn btn-outline" id="shuffleBtn"><i class="fas fa-random"></i> Shuffle</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <h2 class="section-title">Gallery Features</h2>
+      <div class="features-grid">
+        <div class="feature-card"><i class="fas fa-mobile-alt"></i><h3>Responsive</h3><p>Optimized for all devices with touch-friendly controls.</p></div>
+        <div class="feature-card"><i class="fas fa-play-circle"></i><h3>Auto Play</h3><p>Enjoy automatic slideshow with customizable timing.</p></div>
+        <div class="feature-card"><i class="fas fa-expand-arrows-alt"></i><h3>Fullscreen</h3><p>Immersive fullscreen experience for detailed viewing.</p></div>
+        <div class="feature-card"><i class="fas fa-keyboard"></i><h3>Keyboard Navigation</h3><p>Navigate using arrow keys and spacebar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 PhotoGallery. Built with HTML, CSS & JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="carousel.js"></script>
+</body>
+</html>
